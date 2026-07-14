@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S Harshavardhan — Cybersecurity &amp; AI Verification Systems</title>
+  
+  <!-- Early Theme Initialization to prevent flash -->
+  <script>
+    (function() {
+      const savedTheme = localStorage.getItem('theme');
+      const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = savedTheme || (systemPrefersDark ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      /* Shared variables */
+      --radius: 12px;
+      --radius-sm: 6px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Outfit', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      
+      /* Dark Theme variables by default */
+      --bg: #0a0a0c;
+      --surface: rgba(20, 20, 25, 0.6);
+      --surface-hover: rgba(30, 30, 38, 0.8);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.16);
+      --text-primary: #f5f5f7;
+      --text-secondary: #86868b;
+      --text-muted: #6e6e73;
+      --accent: #2997ff;
+      --accent-soft: rgba(41, 151, 255, 0.08);
+      --accent-glow: rgba(41, 151, 255, 0.15);
+      --success: #30d158;
+      --success-soft: rgba(48, 209, 88, 0.08);
+      --warning: #ff9f0a;
+      --warning-soft: rgba(255, 159, 10, 0.08);
+      --danger: #ff453a;
+      --danger-soft: rgba(255, 69, 58, 0.08);
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      --nav-bg: rgba(10, 10, 12, 0.65);
+      --nav-bg-scrolled: rgba(10, 10, 12, 0.85);
+      --sandbox-bg: #0d0d12;
+      --sandbox-card: #181820;
+      --sandbox-console: #08080c;
+      --sandbox-btn-bg: rgba(255, 255, 255, 0.03);
+      --sandbox-btn-hover: rgba(255, 255, 255, 0.07);
+      --console-text: #a4a4b2;
+      --tab-hover: rgba(255, 255, 255, 0.02);
+      --btn-sec-bg: rgba(255, 255, 255, 0.04);
+      --btn-sec-hover: rgba(255, 255, 255, 0.08);
+      --modal-overlay-bg: rgba(3, 3, 3, 0.85);
+      --modal-bg: rgba(12, 12, 16, 0.95);
+      --arch-bg: rgba(255, 255, 255, 0.01);
+      --arch-text: #9cdcfe;
+    }
+
+    /* Light Theme override */
+    [data-theme="light"] {
+      --bg: #f5f5f7;
+      --surface: rgba(255, 255, 255, 0.85);
+      --surface-hover: rgba(255, 255, 255, 0.95);
+      --border: rgba(0, 0, 0, 0.08);
+      --border-hover: rgba(0, 0, 0, 0.16);
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-muted: #86868b;
+      --accent: #0071e3;
+      --accent-soft: rgba(0, 113, 227, 0.08);
+      --accent-glow: rgba(0, 113, 227, 0.15);
+      --success: #24c150;
+      --success-soft: rgba(36, 193, 80, 0.08);
+      --warning: #ff9500;
+      --warning-soft: rgba(255, 149, 0, 0.08);
+      --danger: #ff3b30;
+      --danger-soft: rgba(255, 59, 48, 0.08);
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+      --nav-bg: rgba(245, 245, 247, 0.65);
+      --nav-bg-scrolled: rgba(245, 245, 247, 0.85);
+      --sandbox-bg: #e5e5ea;
+      --sandbox-card: #ffffff;
+      --sandbox-console: #fafafc;
+      --sandbox-btn-bg: rgba(0, 0, 0, 0.02);
+      --sandbox-btn-hover: rgba(0, 0, 0, 0.05);
+      --console-text: #424245;
+      --tab-hover: rgba(0, 0, 0, 0.02);
+      --btn-sec-bg: rgba(0, 0, 0, 0.04);
+      --btn-sec-hover: rgba(0, 0, 0, 0.08);
+      --modal-overlay-bg: rgba(240, 240, 245, 0.75);
+      --modal-bg: rgba(255, 255, 255, 0.98);
+      --arch-bg: rgba(0, 0, 0, 0.02);
+      --arch-text: #0066cc;
+    }
+
+    /* Smooth transitions for theme properties */
+    body, nav, section, footer, .bento-card, .skills-group, .skill-badge, .cert-card, .modal-container, .modal-overlay, .exp-tab-btn, .btn, .sandbox-widget, .monitor-card, .sandbox-console, .sandbox-btn, .status-badge, .theme-toggle-btn {
+      transition: background 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease, backdrop-filter 0.3s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Ambient Background Blobs (Hidden to prevent AI template clutter) */
+    .glow-blob {
+      display: none;
+    }
+
+    /* Selection Styles */
+    ::selection {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      color: var(--text-secondary);
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    .text-gradient {
+      color: var(--text-primary);
+    }
+
+    /* Layout Wrapper */
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    @media (max-width: 768px) {
+      .wrap {
+        padding: 0 24px;
+      }
+    }
+
+    /* ---------- NAVIGATION ---------- */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: var(--nav-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav.scrolled {
+      background: var(--nav-bg-scrolled);
+      padding: 4px 0;
+    }
+
+    /* Theme Toggle Button Styles */
+    .theme-toggle-btn {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+    }
+
+    .theme-toggle-btn:hover {
+      color: var(--text-primary);
+      background: var(--sandbox-btn-hover);
+      border-color: var(--border);
+    }
+
+    .sun-icon { display: none; }
+    .moon-icon { display: block; }
+
+    [data-theme="light"] .sun-icon { display: block; }
+    [data-theme="light"] .moon-icon { display: none; }
+
+    nav .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .logo-shield {
+      color: var(--accent);
+      animation: pulse-glow 2s infinite ease-in-out;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      transition: var(--transition);
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1.5px;
+      background: var(--accent);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text-primary);
+    }
+
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    /* Live Security Ping badge */
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: rgba(0, 230, 118, 0.06);
+      border: 1px solid rgba(0, 230, 118, 0.15);
+      border-radius: 30px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--success);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .status-badge .ping-dot {
+      width: 6px;
+      height: 6px;
+      background-color: var(--success);
+      border-radius: 50%;
+      position: relative;
+    }
+
+    .status-badge .ping-dot::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1.5px solid var(--success);
+      animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ping {
+      0% { transform: scale(0.5); opacity: 1; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.8; filter: drop-shadow(0 0 1px var(--accent)); }
+      50% { opacity: 1; filter: drop-shadow(0 0 6px var(--accent)); }
+    }
+
+    /* Mobile Menu Toggle */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        padding: 20px;
+        border-bottom: 1px solid var(--border);
+        gap: 16px;
+        z-index: 99;
+        align-items: center;
+      }
+      .nav-links.open {
+        display: flex;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+    }
+
+    /* ---------- HERO SECTION & PLAYGROUND ---------- */
+    section.hero {
+      padding: 140px 0 80px;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (max-width: 991px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    .hero-info {
+      display: flex;
+      flex-direction: inline;
+      flex-direction: column;
+    }
+
+    .eyebrow-pill {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 242, 234, 0.2);
+      border-radius: 30px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      margin-bottom: 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .eyebrow-pill i {
+      width: 14px;
+      height: 14px;
+    }
+
+    h1.hero-title {
+      font-size: clamp(44px, 5.5vw, 64px);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero-desc {
+      font-size: clamp(16px, 2vw, 18px);
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 32px;
+      max-width: 580px;
+    }
+
+    .hero-desc strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--text-primary);
+      color: var(--bg);
+      border: 1px solid var(--text-primary);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--text-primary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--text-secondary);
+      transform: translateY(-2px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .meta-item i {
+      color: var(--accent);
+      opacity: 0.8;
+    }    .sandbox-widget {
+      background: var(--sandbox-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 400px;
+      position: relative;
+    }
+
+    .sandbox-widget:hover {
+      border-color: var(--border-hover);
+      box-shadow: var(--shadow);
+    }
+
+    .sandbox-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: var(--sandbox-card);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sandbox-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .sandbox-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+    .dot-red { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #27c93f; }
+
+    .sandbox-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+    }
+
+    .sandbox-pulse {
+      width: 6px;
+      height: 6px;
+      background: var(--success);
+      border-radius: 50%;
+    }
+
+    .sandbox-body {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      flex-grow: 1;
+      overflow: hidden;
+    }
+
+    /* Sandbox Monitor Bar */
+    .sandbox-monitor {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 1px 0;
+    }
+
+    .monitor-card {
+      background: var(--sandbox-card);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .monitor-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .monitor-val {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .monitor-val.glowing {
+      color: var(--accent);
+    }
+
+    .monitor-val.glowing-green {
+      color: var(--success);
+    }
+
+    .monitor-val.glowing-red {
+      color: var(--danger);
+    }
+
+    /* Sandbox Console */
+    .sandbox-console {
+      padding: 16px;
+      overflow-y: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--console-text);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--sandbox-console);
+      height: 180px;
+    }
+
+    .console-line {
+      display: flex;
+      gap: 8px;
+      line-height: 1.4;
+      animation: line-fade-in 0.2s ease-out;
+    }
+
+    .console-line .time {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .console-line .tag {
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .console-line.secure .tag { color: var(--success); }
+    .console-line.threat .tag { color: var(--danger); }
+    .console-line.audit .tag { color: var(--accent); }
+    .console-line.info .tag { color: var(--text-secondary); }
+
+    .console-line.threat {
+      color: #ff8a9a;
+      background: rgba(255, 23, 68, 0.05);
+      border-left: 2px solid var(--danger);
+      padding-left: 6px;
+      margin: 2px 0;
+    }
+
+    @keyframes line-fade-in {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sandbox Actions */
+    .sandbox-actions {
+      padding: 12px 16px;
+      background: var(--sandbox-card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+    }
+
+    .sandbox-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid var(--border);
+      background: var(--sandbox-btn-bg);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .sandbox-btn:hover {
+      background: var(--sandbox-btn-hover);
+      border-color: var(--text-secondary);
+    }
+
+    .sandbox-btn.btn-threat:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .sandbox-btn.btn-verify:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ---------- SECTIONS SHELL ---------- */
+    section {
+      padding: 100px 0;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .section-head {
+      margin-bottom: 60px;
+      position: relative;
+    }
+
+    .section-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-num::after {
+      content: '';
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 36px);
+      color: var(--text-primary);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    /* ---------- ABOUT ---------- */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      max-width: 800px;
+    }
+
+    .about-p {
+      font-size: 17px;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+
+    .about-p strong {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* ---------- EXPERIENCE INTERACTIVE ---------- */
+    .exp-container {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 48px;
+    }
+
+    @media (max-width: 768px) {
+      .exp-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+    }
+
+    .exp-tabs {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    @media (max-width: 768px) {
+      .exp-tabs {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    .exp-tab-btn {
+      text-align: left;
+      padding: 16px 20px;
+      background: transparent;
+      border: none;
+      border-left: 2.5px solid var(--border);
+      color: var(--text-secondary);
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    @media (max-width: 768px) {
+      .exp-tab-btn {
+        border-left: none;
+        border-bottom: 2.5px solid transparent;
+        white-space: nowrap;
+        padding: 12px 16px;
+      }
+    }
+
+    .exp-tab-btn:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .exp-tab-btn.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    @media (max-width: 768px) {
+      .exp-tab-btn.active {
+        border-left-color: transparent;
+        border-bottom-color: var(--accent);
+      }
+    }
+
+    .exp-panes {
+      position: relative;
+    }
+
+    .exp-pane {
+      display: none;
+      animation: tab-fade-in 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .exp-pane.active {
+      display: block;
+    }
+
+    @keyframes tab-fade-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .exp-pane-role {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .exp-pane-org {
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .exp-pane-date {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .exp-pane-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .exp-pane-list li {
+      position: relative;
+      padding-left: 24px;
+      font-size: 15px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .exp-pane-list li::before {
+      content: "↳";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+      font-family: var(--font-mono);
+    }
+
+    /* ---------- PROJECTS BENTO GRID ---------- */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 991px) {
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Apple-style Bento Spotlight Card */
+    /* Apple-style Bento Card */
+    .bento-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 260px;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    .bento-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+      box-shadow: var(--shadow);
+    }
+
+    /* Grid span variables */
+    .span-2 {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 991px) {
+      .span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .span-2 {
+        grid-column: span 1;
+      }
+    }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .project-log-id {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .project-status {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+    }
+
+    .project-status.verified {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid rgba(0, 230, 118, 0.15);
+    }
+
+    .project-status.building {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid rgba(255, 214, 0, 0.15);
+    }
+
+    .project-status::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      background: currentColor;
+      border-radius: 50%;
+    }
+
+    .project-body {
+      margin-bottom: 24px;
+    }
+
+    .project-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .project-footer {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--sandbox-btn-bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+
+    .bento-card:hover .project-tag {
+      border-color: rgba(0, 242, 234, 0.2);
+      color: var(--accent);
+      background: rgba(0, 242, 234, 0.02);
+    }
+
+    /* ---------- SKILLS MATRIX ---------- */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .skills-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: var(--transition);
+    }
+
+    .skills-group:hover {
+      border-color: rgba(255, 255, 255, 0.12);
+      background: var(--surface-hover);
+      transform: translateY(-2px);
+    }
+
+    .skills-group-title {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .skills-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-badge {
+      font-size: 13.5px;
+      padding: 8px 14px;
+      background: var(--sandbox-btn-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      transition: var(--transition);
+    }
+
+    .skill-badge:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+      background: var(--accent-soft);
+      box-shadow: 0 0 10px rgba(0, 242, 234, 0.1);
+      transform: translateY(-1px);
+    }
+
+    /* ---------- CERTIFICATIONS ---------- */
+    .certifications-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 900px;
+    }
+
+    .cert-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 16px;
+      transition: var(--transition);
+    }
+
+    @media (max-width: 600px) {
+      .cert-card {
+        grid-template-columns: 1fr;
+        align-items: flex-start;
+      }
+    }
+
+    .cert-card:hover {
+      border-color: var(--border-hover);
+      background: var(--surface-hover);
+      transform: translateX(4px);
+    }
+
+    .cert-info-container {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .cert-icon-container {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      border: 1px solid rgba(0, 242, 234, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .cert-title-text {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .cert-issuer-text {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .cert-date-text {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* ---------- CONTACT & FOOTER ---------- */
+    footer {
+      padding: 100px 0 60px;
+      position: relative;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 60px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 60px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    .footer-left h2 {
+      font-size: clamp(32px, 5vw, 44px);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 24px;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-left p {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 500px;
+    }
+
+    .footer-links-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .footer-link-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .footer-link-card i {
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .footer-link-card:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      box-shadow: var(--shadow);
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .footer-bottom-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    /* ---------- INTERACTIVE PROJECT DETAILS MODAL ---------- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--modal-overlay-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-container {
+      background: var(--modal-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 720px;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+      transform: scale(0.95) translateY(10px);
+      transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-overlay.active .modal-container {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-header {
+      padding: 24px 32px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: var(--modal-bg);
+      backdrop-filter: blur(10px);
+      z-index: 2;
+    }
+
+    .modal-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .modal-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .modal-close-btn {
+      background: var(--sandbox-btn-bg);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .modal-close-btn:hover {
+      background: var(--sandbox-btn-hover);
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+    }
+
+    .modal-body {
+      padding: 32px;
+      overflow-y: auto;
+    }
+
+    .modal-section {
+      margin-bottom: 28px;
+    }
+
+    .modal-section-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .modal-body p {
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--text-secondary);
+    }
+
+    .modal-architecture-box {
+      background: var(--arch-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--arch-text);
+      overflow-x: auto;
+    }
+
+    .architecture-title {
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .modal-features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-features-list li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 14.5px;
+      color: var(--text-secondary);
+    }
+
+    .modal-features-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: bold;
+    }
+
+    .modal-tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ---------- REVEAL ON SCROLL ANIMATIONS ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* Utility Classes */
+    .mt-12 { margin-top: 12px; }
+    .mb-8 { margin-bottom: 8px; }
+  </style>
+</head>
+<body>
+
+  <!-- Background Glowing Blobs -->
+  <div class="glow-blob blob-1"></div>
+  <div class="glow-blob blob-2"></div>
+  <div class="glow-blob blob-3"></div>
+
+  <!-- NAVIGATION HEADER -->
+  <nav id="navbar">
+    <div class="wrap">
+      <a href="#" class="logo-container">
+        <i data-lucide="shield-check" class="logo-shield"></i>
+        <span>S HARSHAVARDHAN</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about" class="nav-item">About</a>
+        <a href="#experience" class="nav-item">Experience</a>
+        <a href="#projects" class="nav-item">Projects</a>
+        <a href="#skills" class="nav-item">Skills</a>
+        <a href="#certifications" class="nav-item">Certificates</a>
+        <a href="#contact" class="nav-item">Contact</a>
+        <a href="https://drive.google.com/file/d/1JFd7MgDTsNmPy74OT2P9iHEwCE7koE79/view?usp=drive_link" target="_blank" rel="noopener" class="theme-toggle-btn" aria-label="View Resume" title="View Resume" style="text-decoration: none; display: flex; align-items: center; justify-content: center;">
+          <i data-lucide="file-text" style="width: 16px; height: 16px;"></i>
+        </a>
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme">
+          <i data-lucide="sun" class="sun-icon" style="width: 16px; height: 16px;"></i>
+          <i data-lucide="moon" class="moon-icon" style="width: 16px; height: 16px;"></i>
+        </button>
+      </div>
+      <button class="mobile-menu-btn" aria-label="Menu toggle">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION WITH INTEGRATED ENGINE PLAYGROUND -->
+  <section class="hero" id="home">
+    <div class="wrap">
+      <div class="hero-grid">
+        
+        <!-- Left: Hero copy and details -->
+        <div class="hero-info">
+          <div class="eyebrow-pill">
+            <i data-lucide="shield"></i>
+            <span>CYBERSECURITY &amp; TRUST SYSTEMS RESEARCH</span>
+          </div>
+          <h1 class="hero-title"><span class="text-gradient">Securing Complex Systems. Designing Trust.</span></h1>
+          <p class="hero-desc">
+            I am a Computer Science <strong>(Cyber Security)</strong> undergraduate at Chennai Institute of Technology, specializing in vulnerability research, zero-trust architectures, and explainable security systems.
+          </p>
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">
+              <span>View Research</span>
+              <i data-lucide="arrow-right" style="width:16px; height:16px;"></i>
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <i data-lucide="mail" style="width:16px; height:16px;"></i>
+              <span>Get in Touch</span>
+            </a>
+            <a href="https://drive.google.com/file/d/1JFd7MgDTsNmPy74OT2P9iHEwCE7koE79/view?usp=drive_link" target="_blank" rel="noopener" class="btn btn-secondary">
+              <i data-lucide="file-text" style="width:16px; height:16px;"></i>
+              <span>Resume</span>
+            </a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-item">
+              <i data-lucide="map-pin" style="width:16px; height:16px;"></i>
+              <span>Chennai, India</span>
+            </div>
+            <div class="meta-item">
+              <i data-lucide="circle-dot" style="width:16px; height:16px; color: var(--success);"></i>
+              <span>Active Research &amp; Projects</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Security Swarm Game Widget -->
+        <div class="sandbox-wrapper">
+          <div class="sandbox-widget">
+            <div class="sandbox-header">
+              <div class="sandbox-dots">
+                <span class="sandbox-dot dot-red"></span>
+                <span class="sandbox-dot dot-yellow"></span>
+                <span class="sandbox-dot dot-green"></span>
+              </div>
+              <div class="sandbox-title">SECURITY-GATEWAY-DEFENDER</div>
+            </div>
+            <div class="sandbox-body" style="padding: 18px; display: flex; flex-direction: column; gap: 14px;">
+              
+              <!-- Game Monitor Stats -->
+              <div class="sandbox-monitor" style="margin-bottom: 0;">
+                <div class="monitor-card" style="padding: 12px 16px;">
+                  <div>
+                    <div class="monitor-label">Interceptions</div>
+                    <div class="monitor-val" id="game-score" style="font-size: 20px;">0</div>
+                  </div>
+                  <i data-lucide="crosshair" style="color:var(--accent); width:24px; height:24px; opacity:0.8;"></i>
+                </div>
+                <div class="monitor-card" style="padding: 12px 16px;">
+                  <div>
+                    <div class="monitor-label">Firewall Health</div>
+                    <div class="monitor-val" id="game-health" style="font-size: 20px; color: var(--success);">100%</div>
+                  </div>
+                  <i data-lucide="shield" id="game-shield-icon" style="color:var(--success); width:24px; height:24px; opacity:0.8;"></i>
+                </div>
+              </div>
+
+              <!-- Canvas Game Container -->
+              <div class="sandbox-console" style="position: relative; height: 180px; padding: 0; overflow: hidden; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+                <canvas id="game-canvas" style="display: block; width: 100%; height: 100%; cursor: crosshair;"></canvas>
+                <div id="game-overlay" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(10, 10, 15, 0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; z-index: 5; text-align: center; padding: 20px;">
+                  <div style="font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent);">Intrusion Defense System</div>
+                  <div style="font-size: 13px; font-weight: 500; color: var(--text-secondary);">Tap/Click falling threats (red circles) to intercept before they pass the firewall!</div>
+                  <button class="sandbox-btn" id="start-game-btn" style="flex: none; width: auto; padding: 8px 20px; background: var(--accent); color: #000; border: none; font-weight: 600;">DEPLOY SHIELD</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" class="reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">01</span>
+        <h2 class="section-title">About Me</h2>
+      </div>
+      <div class="about-content">
+        <p class="about-p">
+          I am <strong>S Harshavardhan</strong>, a Computer Science (Cyber Security) undergraduate at Chennai Institute of Technology and a Research Intern at CIT's Cybersecurity Centre of Excellence. My work focuses on vulnerability analysis, penetration testing, and secure system design. I explore the intersection of explainable AI and threat containment—including developing pre-encryption ransomware detection frameworks and verification gates for autonomous swarm architectures.
+        </p>
+        <p class="about-p">
+          Previously, as Lead Developer &amp; Technical Architect at Bexra, I led product engineering from core Django backend construction to live deployment on cloud environments. My passion lies in building trust mechanisms that address real-world fraud and exploitation, translating complex cryptographic systems into robust production solutions.
+        </p>
+        <p class="about-p" style="border-left: 3px solid var(--accent); padding-left: 16px; font-style: italic; color: var(--text-secondary); margin-top: 24px;">
+          "I prefer doing what I love with full commitment rather than doing something just because I have to. A work done with love is work in its truest form."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE EXPERIENCE SECTION -->
+  <section id="experience" class="reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Professional Experience</h2>
+      </div>
+
+      <div class="exp-container">
+        
+        <!-- Experience Tabs Selector -->
+        <div class="exp-tabs">
+          <button class="exp-tab-btn active" onclick="switchExperience(0, this)">
+            CIT Cybersecurity CoE
+          </button>
+          <button class="exp-tab-btn" onclick="switchExperience(1, this)">
+            Bexra Tech
+          </button>
+        </div>
+
+        <!-- Experience Panes -->
+        <div class="exp-panes">
+          
+          <!-- CIT -->
+          <div class="exp-pane active" id="exp-pane-0">
+            <h3 class="exp-pane-role">Cybersecurity Research Intern</h3>
+            <div class="exp-pane-org">Cybersecurity Centre of Excellence, Chennai Institute of Technology</div>
+            <div class="exp-pane-date">Jul 2025 — Present · Chennai, India</div>
+            <ul class="exp-pane-list">
+              <li>Conduct security assessments and vulnerability analysis on web applications and network environments.</li>
+              <li>Work with enterprise-level penetration testing, threat analysis, and incident response tooling.</li>
+              <li>Contribute to active research on secure system architecture and pre-encryption cyber defense systems.</li>
+              <li>Collaborate with cross-functional research teams, conducting workshops and validating cryptographically-backed software systems.</li>
+            </ul>
+          </div>
+
+          <!-- Bexra -->
+          <div class="exp-pane" id="exp-pane-1">
+            <h3 class="exp-pane-role">Lead Developer &amp; Technical Architect Intern</h3>
+            <div class="exp-pane-org">Bexra · Remote</div>
+            <div class="exp-pane-date">Jan 2026 — May 2026</div>
+            <ul class="exp-pane-list">
+              <li>Engineered and modularized Django backend microservices powering high-frequency data structures.</li>
+              <li>Designed and mapped transactional databases with PostgreSQL, enhancing query efficiency.</li>
+              <li>Created responsive user interfaces, improving platform access and usability metrics.</li>
+              <li>Integrated machine learning APIs and AI modules to optimize core platform automation.</li>
+              <li>Managed and optimized hosting, deployment workflows, and container configurations on cloud platforms (Render).</li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS SECTION (BENTO GRID WITH SPOTLIGHT EFF & MODALS) -->
+  <section id="projects" class="reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2 class="section-title">Projects &amp; Research</h2>
+      </div>
+
+      <div class="projects-grid">
+        
+        <!-- WeighGuard -->
+        <div class="bento-card span-2" onclick="openProjectModal(0)">
+          <div class="project-header">
+            <span class="project-log-id">LOG · HARDWARE-SECURITY</span>
+            <span class="project-status verified">Active Research</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Industrial IoT &amp; Hardware Security</h3>
+            <p class="project-desc">
+              Researching physical tamper-detection mechanisms for logistics and weights infrastructure. Investigating magnetic sensory fields, CUSUM mathematical anomaly drift profiles, and blockchain ledger validation to mitigate hardware fraud.
+            </p>
+          </div>
+          <div class="project-footer">
+            <span class="project-tag">Physical Security</span>
+            <span class="project-tag">IIoT Systems</span>
+            <span class="project-tag">CUSUM Drift Models</span>
+            <span class="project-tag">Hardware Integrity</span>
+          </div>
+        </div>
+
+        <!-- Guardian Swarm -->
+        <div class="bento-card" onclick="openProjectModal(1)">
+          <div class="project-header">
+            <span class="project-log-id">LOG · SWARM-TRUST</span>
+            <span class="project-status verified">Active Research</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Autonomous AI Swarm Verification</h3>
+            <p class="project-desc">
+              Analyzing trust models for multi-agent systems. Developing secure sandbox validation layers, inline policy controls, and SHA-256 hash chains to log and verify autonomous agent operations.
+            </p>
+          </div>
+          <div class="project-footer">
+            <span class="project-tag">Swarm Security</span>
+            <span class="project-tag">Policy Enforcement</span>
+            <span class="project-tag">Sandbox Controls</span>
+            <span class="project-tag">Cryptographic Log Chains</span>
+          </div>
+        </div>
+
+        <!-- Authnova -->
+        <div class="bento-card" onclick="openProjectModal(2)">
+          <div class="project-header">
+            <span class="project-log-id">LOG · ACCESS-SECURITY</span>
+            <span class="project-status verified">Completed</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Identity &amp; Access Management (IAM) Research</h3>
+            <p class="project-desc">
+              Studying user access control protocols, master key password derivation (PBKDF2), AES-256 credential vaults, and interactive gamified modules to enhance organizational security awareness.
+            </p>
+          </div>
+          <div class="project-footer">
+            <span class="project-tag">IAM Architecture</span>
+            <span class="project-tag">Session Encryption</span>
+            <span class="project-tag">AES-256</span>
+            <span class="project-tag">API Integration</span>
+          </div>
+        </div>
+
+        <!-- XAI Ransomware Detect -->
+        <div class="bento-card" onclick="openProjectModal(3)">
+          <div class="project-header">
+            <span class="project-log-id">LOG · EXPLAINABLE-AI</span>
+            <span class="project-status verified">Active Research</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Explainable Threat Intelligence (XAI)</h3>
+            <p class="project-desc">
+              Exploring predictive security models for zero-day ransomware detection. Utilizing SHAP models to map and explain key endpoint feature weights (CPU spikes, I/O rates) for security analysts.
+            </p>
+          </div>
+          <div class="project-footer">
+            <span class="project-tag">Explainable AI</span>
+            <span class="project-tag">Random Forest</span>
+            <span class="project-tag">Behavioral Analytics</span>
+            <span class="project-tag">Threat Classification</span>
+          </div>
+        </div>
+
+        <!-- Aarokyam Health Vault -->
+        <div class="bento-card" onclick="openProjectModal(4)">
+          <div class="project-header">
+            <span class="project-log-id">LOG · BILINGUAL-NLP</span>
+            <span class="project-status verified">Completed</span>
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Bilingual NLP &amp; Voice Interfaces Research</h3>
+            <p class="project-desc">
+              Designing secure voice-activated interfaces using LLM parsing. Supporting Tamil and English processing pipelines alongside OCR scanning for structured medical records storage.
+            </p>
+          </div>
+          <div class="project-footer">
+            <span class="project-tag">Gemini AI API</span>
+            <span class="project-tag">Speech Processing</span>
+            <span class="project-tag">OCR Data Mining</span>
+            <span class="project-tag">Full-Stack Architect</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS MATRIX SECTION -->
+  <section id="skills" class="reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2 class="section-title">Skills &amp; Toolkit</h2>
+      </div>
+      
+      <div class="skills-grid">
+        
+        <!-- Group 1 -->
+        <div class="skills-group">
+          <div class="skills-group-title">
+            <i data-lucide="terminal" style="width:16px; height:16px;"></i>
+            <span>Languages &amp; Core</span>
+          </div>
+          <div class="skills-tags">
+            <span class="skill-badge">Python</span>
+            <span class="skill-badge">SQL</span>
+            <span class="skill-badge">HTML5</span>
+            <span class="skill-badge">CSS3</span>
+          </div>
+        </div>
+
+        <!-- Group 2 -->
+        <div class="skills-group">
+          <div class="skills-group-title">
+            <i data-lucide="layers" style="width:16px; height:16px;"></i>
+            <span>Development &amp; Architecture</span>
+          </div>
+          <div class="skills-tags">
+            <span class="skill-badge">Django</span>
+            <span class="skill-badge">PostgreSQL</span>
+            <span class="skill-badge">REST APIs</span>
+            <span class="skill-badge">Render Deployment</span>
+            <span class="skill-badge">Solution Architecture</span>
+            <span class="skill-badge">Git &amp; Version Control</span>
+          </div>
+        </div>
+
+        <!-- Group 3 -->
+        <div class="skills-group">
+          <div class="skills-group-title">
+            <i data-lucide="shield-alert" style="width:16px; height:16px;"></i>
+            <span>Security Engineering</span>
+          </div>
+          <div class="skills-tags">
+            <span class="skill-badge">Penetration Testing</span>
+            <span class="skill-badge">Web App Security</span>
+            <span class="skill-badge">Digital Forensics</span>
+            <span class="skill-badge">Data Forensics</span>
+            <span class="skill-badge">Linux Administration</span>
+          </div>
+        </div>
+
+        <!-- Group 4 -->
+        <div class="skills-group">
+          <div class="skills-group-title">
+            <i data-lucide="key" style="width:16px; height:16px;"></i>
+            <span>Identity &amp; Analytics</span>
+          </div>
+          <div class="skills-tags">
+            <span class="skill-badge">IAM Architecture</span>
+            <span class="skill-badge">RBAC / ABAC</span>
+            <span class="skill-badge">Log Analysis</span>
+            <span class="skill-badge">Threat Detection</span>
+            <span class="skill-badge">Incident Response</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS SECTION -->
+  <section id="certifications" class="reveal">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">05</span>
+        <h2 class="section-title">Certifications</h2>
+      </div>
+
+      <div class="certifications-list">
+        
+        <!-- Cert 1 -->
+        <div class="cert-card">
+          <div class="cert-info-container">
+            <div class="cert-icon-container">
+              <i data-lucide="award"></i>
+            </div>
+            <div>
+              <h3 class="cert-title-text">Introduction to Security in the World of AI</h3>
+              <p class="cert-issuer-text">Google Developer Program</p>
+            </div>
+          </div>
+          <div class="cert-date-text">Jun 2026</div>
+        </div>
+
+        <!-- Cert 2 -->
+        <div class="cert-card">
+          <div class="cert-info-container">
+            <div class="cert-icon-container">
+              <i data-lucide="award"></i>
+            </div>
+            <div>
+              <h3 class="cert-title-text">Cybersecurity Analyst Job Simulation</h3>
+              <p class="cert-issuer-text">Tata Group &amp; Forage — IAM, RBAC, Security Analysis</p>
+            </div>
+          </div>
+          <div class="cert-date-text">Mar 2026</div>
+        </div>
+
+        <!-- Cert 3 -->
+        <div class="cert-card">
+          <div class="cert-info-container">
+            <div class="cert-icon-container">
+              <i data-lucide="award"></i>
+            </div>
+            <div>
+              <h3 class="cert-title-text">Cyber Job Simulation</h3>
+              <p class="cert-issuer-text">Deloitte Australia &amp; Forage — Log Analysis, Threat Detection</p>
+            </div>
+          </div>
+          <div class="cert-date-text">Jan 2026</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT & FOOTER SECTION -->
+  <footer id="contact" class="reveal">
+    <div class="wrap">
+      <div class="footer-grid">
+        
+        <div class="footer-left">
+          <h2>Secure Your System. Let's Build Together.</h2>
+          <p>
+            I'm currently looking for internships and engineering roles in cybersecurity, smart hardware, and AI orchestration validation. Get in touch to schedule a system audit or review architectural plans.
+          </p>
+        </div>
+
+        <div class="footer-right">
+          <div class="footer-links-list">
+            <a href="mailto:harshavardhan4102007@gmail.com" class="footer-link-card">
+              <i data-lucide="mail"></i>
+              <span>harshavardhan4102007@gmail.com</span>
+            </a>
+            <a href="tel:+919751606446" class="footer-link-card">
+              <i data-lucide="phone"></i>
+              <span>+91 97516 06446</span>
+            </a>
+            <a href="https://www.linkedin.com/in/harshavardhan-s4" target="_blank" rel="noopener" class="footer-link-card">
+              <i data-lucide="linkedin"></i>
+              <span>linkedin.com/in/harshavardhan-s4</span>
+            </a>
+            <a href="https://github.com/harshavardhan-s4" target="_blank" rel="noopener" class="footer-link-card">
+              <i data-lucide="github"></i>
+              <span>github.com/harshavardhan-s4</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <span>Chennai Institute of Technology · B.E. Computer Science (Cyber Security), 2025–2029</span>
+          <span>© 2026 S Harshavardhan. All Rights Reserved.</span>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+  <!-- DYNAMIC PROJECT MODAL ELEMENT -->
+  <div class="modal-overlay" id="project-modal" onclick="closeProjectModalOnOverlay(event)">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="project-log-id" id="modal-log-id">LOG · SYSTEM</span>
+          <h2 class="modal-title" id="modal-title">Project Detail</h2>
+        </div>
+        <button class="modal-close-btn" onclick="closeProjectModal()" aria-label="Close modal">
+          <i data-lucide="x" style="width:16px; height:16px;"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        
+        <div class="modal-section">
+          <div class="modal-section-title">Overview</div>
+          <p id="modal-desc">Detailed project description goes here.</p>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">System Architecture</div>
+          <div class="modal-architecture-box" id="modal-arch">
+            <!-- Simulated flow ASCII -->
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">Key Integrations</div>
+          <ul class="modal-features-list" id="modal-features">
+            <!-- Feature bullets -->
+          </ul>
+        </div>
+
+        <div class="modal-section">
+          <div class="modal-section-title">Deployment Stack</div>
+          <div class="modal-tech-stack" id="modal-stack">
+            <!-- Badges -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- CORE INTERACTION SCRIPT -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // 1. Navigation Scroll Styling & ScrollSpy
+    const navbar = document.getElementById('navbar');
+    const sections = document.querySelectorAll('section, footer');
+    const navItems = document.querySelectorAll('.nav-item');
+
+    window.addEventListener('scroll', () => {
+      // Background styling toggle
+      if (window.scrollY > 40) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      // Active tab highlighting based on scroll spy
+      let currentSection = '';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        const height = sec.offsetHeight;
+        if (window.scrollY >= top && window.scrollY < top + height) {
+          currentSection = sec.getAttribute('id');
+        }
+      });
+
+      // Override highlight when scrolled to bottom of page (to ensure Contact is active)
+      if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 60) {
+        currentSection = 'contact';
+      }
+
+      navItems.forEach(item => {
+        item.classList.remove('active');
+        if (item.getAttribute('href').slice(1) === currentSection) {
+          item.classList.add('active');
+        }
+      });
+    });
+
+    // 2. 2D Security Gateway Defender Game Engine
+    const canvas = document.getElementById('game-canvas');
+    const ctx = canvas.getContext('2d');
+    const startBtn = document.getElementById('start-game-btn');
+    const overlay = document.getElementById('game-overlay');
+    const scoreDisplay = document.getElementById('game-score');
+    const healthDisplay = document.getElementById('game-health');
+    const shieldIcon = document.getElementById('game-shield-icon');
+
+    let score = 0;
+    let health = 100;
+    let gameRunning = false;
+    let threats = [];
+    let particles = [];
+    let animationId = null;
+
+    function resizeCanvas() {
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    class Threat {
+      constructor() {
+        this.radius = Math.random() * 6 + 6;
+        this.x = Math.random() * (canvas.width - this.radius * 2) + this.radius;
+        this.y = -this.radius;
+        this.speed = Math.random() * 1.5 + 1.2;
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#ff5252';
+        ctx.shadowColor = '#ff5252';
+        ctx.shadowBlur = 6;
+        ctx.fill();
+        ctx.shadowBlur = 0;
+      }
+      update() {
+        this.y += this.speed;
+      }
+    }
+
+    class Particle {
+      constructor(x, y) {
+        this.x = x;
+        this.y = y;
+        this.radius = Math.random() * 2 + 1;
+        this.vx = (Math.random() - 0.5) * 4;
+        this.vy = (Math.random() - 0.5) * 4;
+        this.alpha = 1;
+        this.decay = Math.random() * 0.03 + 0.02;
+      }
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = this.alpha;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctx.fillStyle = '#00f2ea';
+        ctx.fill();
+        ctx.restore();
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+      }
+    }
+
+    function spawnThreat() {
+      if (!gameRunning) return;
+      threats.push(new Threat());
+      const nextSpawn = Math.max(600, 1600 - score * 50);
+      setTimeout(spawnThreat, nextSpawn);
+    }
+
+    function checkClick(e) {
+      if (!gameRunning) return;
+      const rect = canvas.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const clickY = e.clientY - rect.top;
+
+      for (let i = threats.length - 1; i >= 0; i--) {
+        const threat = threats[i];
+        const dist = Math.hypot(clickX - threat.x, clickY - threat.y);
+        if (dist < threat.radius + 15) {
+          for (let p = 0; p < 8; p++) {
+            particles.push(new Particle(threat.x, threat.y));
+          }
+          threats.splice(i, 1);
+          score++;
+          scoreDisplay.innerText = score;
+          break;
+        }
+      }
+    }
+
+    canvas.addEventListener('mousedown', checkClick);
+    canvas.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches[0]) {
+        checkClick(e.touches[0]);
+      }
+    });
+
+    function gameLoop() {
+      if (!gameRunning) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.beginPath();
+      ctx.moveTo(0, canvas.height - 2);
+      ctx.lineTo(canvas.width, canvas.height - 2);
+      ctx.strokeStyle = 'rgba(255, 82, 82, 0.4)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      for (let i = threats.length - 1; i >= 0; i--) {
+        const threat = threats[i];
+        threat.update();
+        threat.draw();
+
+        if (threat.y > canvas.height) {
+          threats.splice(i, 1);
+          health = Math.max(0, health - 10);
+          healthDisplay.innerText = health + '%';
+          
+          if (health <= 50) {
+            healthDisplay.style.color = 'var(--warning)';
+            shieldIcon.style.color = 'var(--warning)';
+          }
+          if (health <= 20) {
+            healthDisplay.style.color = 'var(--danger)';
+            shieldIcon.style.color = 'var(--danger)';
+          }
+
+          if (health <= 0) {
+            gameOver();
+          }
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.update();
+        p.draw();
+        if (p.alpha <= 0) {
+          particles.splice(i, 1);
+        }
+      }
+
+      animationId = requestAnimationFrame(gameLoop);
+    }
+
+    function gameOver() {
+      gameRunning = false;
+      cancelAnimationFrame(animationId);
+      overlay.style.display = 'flex';
+      overlay.querySelector('div:nth-child(2)').innerText = `FIREWALL BREACHED! SCORE: ${score}`;
+      overlay.querySelector('button').innerText = 'RE-DEPLOY SHIELD';
+    }
+
+    startBtn.addEventListener('click', () => {
+      overlay.style.display = 'none';
+      score = 0;
+      health = 100;
+      threats = [];
+      particles = [];
+      scoreDisplay.innerText = score;
+      healthDisplay.innerText = '100%';
+      healthDisplay.style.color = 'var(--success)';
+      shieldIcon.style.color = 'var(--success)';
+      gameRunning = true;
+      resizeCanvas();
+      spawnThreat();
+      gameLoop();
+    });
+
+    // 3. Experience Tab Switcher
+    function switchExperience(index, button) {
+      document.querySelectorAll('.exp-tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.exp-pane').forEach(pane => pane.classList.remove('active'));
+      
+      button.classList.add('active');
+      document.getElementById(`exp-pane-${index}`).classList.add('active');
+    }
+
+    // 4. Bento Grid Hover interactions (legacy mousemove listener removed for clean minimalist design)
+
+    // 5. Projects Database / Modal logic
+    const projectsData = [
+      {
+        id: "LOG · HARDWARE-SECURITY",
+        title: "Industrial IoT & Hardware Security Research",
+        desc: "Researching physical-layer security countermeasures for heavy cargo and scale configurations. Investigating magnetic induction field sensing to counter physical tampering, utilizing Cumulative Sum (CUSUM) statistical analysis to identify load cell drift anomalies, and committing tamper states to encrypted blockchains to establish un-alterable records.",
+        architecture: "Magnetic Field Check -> Concordance Threshold Gate -> Anomaly Indexing\n     ↳ Tamper Registered -> Blockchain Audit Log Seal\n     ↳ Normal Signals -> Process Authorized Data Entry",
+        features: [
+          "Designed mathematical models to trace multi-cell sensor variance.",
+          "Developed local verification ledgers to register tamper-detection events.",
+          "Conducted hardware vulnerabilities analysis on embedded microcontroller interfaces."
+        ],
+        stack: ["Embedded Systems", "Statistical Modeling", "Distributed Ledgers", "Sensor Integration"]
+      },
+      {
+        id: "LOG · SWARM-TRUST",
+        title: "Autonomous AI Swarm Verification Research",
+        desc: "Investigating safety layers and execution containment in autonomous agent swarms. Designed pattern-matching system filters and policy verification gates that intercept agent requests, running anomalous actions through local sandboxed environments before final system commits. Chronological events are written to SHA-256 hash chains to ensure non-repudiation.",
+        architecture: "Agent System Command -> Sandbox Intercept Gate -> Policy Alignment Verification\n     ↳ Compliant Call -> Authorize Host Command Execution\n     ↳ Policy Violation -> Force Container Lock & Seal Log Hash",
+        features: [
+          "Built low-overhead policy verification modules for Unix-like system parameters.",
+          "Researched SHA-256 blockchain-style log chaining for agent operations.",
+          "Investigated automated process isolation and sandboxing strategies."
+        ],
+        stack: ["AI Safety", "Sandboxing Controls", "Cryptographic Log Chains", "System Call Audits"]
+      },
+      {
+        id: "LOG · ACCESS-SECURITY",
+        title: "Identity & Access Management (IAM) Research",
+        desc: "Exploring user credentials protection schemes and secure credential storage interfaces. Studied master key security derivation parameters using PBKDF2, built client-side AES-256 file encryption storage vaults, and designed gamified cybersecurity quiz configurations to evaluate user awareness and calculate profile resilience indices.",
+        architecture: "Credential Entry -> PBKDF2 Master Derivation -> AES-256 Vault Unlock\n     ↳ User Training Modules -> Performance Metrics -> Resilience Index Update",
+        features: [
+          "Analyzed password entropy calculation and breach detection indicators.",
+          "Configured robust AES-256 local database schemas.",
+          "Designed responsive UI session logs for security audits."
+        ],
+        stack: ["Cryptography", "IAM Protocols", "Local Vault Security", "Full-Stack Development"]
+      },
+      {
+        id: "LOG · EXPLAINABLE-AI",
+        title: "Explainable AI Threat Detection Research",
+        desc: "Analyzing machine learning models for early ransomware detection. Investigated pre-encryption indicators (file descriptive logs, I/O rates, CPU profiles) using Random Forest classifiers. Integrated SHAP explanations to decompose feature metrics, giving security operations center (SOC) analysts clear visual insight into why an alert was triggered.",
+        architecture: "Kernel Event Telemetry -> Vector Aggregator -> ML Model Classifier\n     ↳ Threat Flagged -> Isolate Process Namespace -> Generate SHAP Decomposition",
+        features: [
+          "Mapped low-level endpoint telemetry vectors to machine learning inputs.",
+          "Studied SHAP explanations for high-confidence forensic audits.",
+          "Implemented early-warning suspender tasks for threat isolation."
+        ],
+        stack: ["Explainable AI", "Feature Classification", "Endpoint Telemetry", "Threat Modeling"]
+      },
+      {
+        id: "LOG · BILINGUAL-NLP",
+        title: "Bilingual NLP & Voice Interfaces Research",
+        desc: "Designing secure natural language interfaces for voice-activated record management. Researched bilingual speech token processing for Tamil and English language structures, alongside OCR parsing libraries to securely read and extract tabular metrics from unstructured documents into structured timelines.",
+        architecture: "Voice Audio Signal -> Bilingual Speech Processing -> Natural Language Parsing\n     ↳ Text Ingestion -> Secure Database Mapping -> Timeline Generation",
+        features: [
+          "Developed bilingual parsing layers supporting English and Tamil vocabularies.",
+          "Integrated OCR text mining functions to convert documents to structured data.",
+          "Implemented secure database session tracking for patient privacy."
+        ],
+        stack: ["Speech Synthesis", "OCR Pipelines", "Natural Language Processing", "Web Interfaces"]
+      }
+    ];
+
+    const modal = document.getElementById('project-modal');
+    const modalLogId = document.getElementById('modal-log-id');
+    const modalTitle = document.getElementById('modal-title');
+    const modalDesc = document.getElementById('modal-desc');
+    const modalArch = document.getElementById('modal-arch');
+    const modalFeatures = document.getElementById('modal-features');
+    const modalStack = document.getElementById('modal-stack');
+
+    function openProjectModal(index) {
+      const data = projectsData[index];
+      if (!data) return;
+
+      modalLogId.innerText = data.id;
+      modalTitle.innerText = data.title;
+      modalDesc.innerText = data.desc;
+      modalArch.innerText = data.architecture;
+      
+      // Render features
+      modalFeatures.innerHTML = '';
+      data.features.forEach(feat => {
+        const li = document.createElement('li');
+        li.innerText = feat;
+        modalFeatures.appendChild(li);
+      });
+
+      // Render stack badges
+      modalStack.innerHTML = '';
+      data.stack.forEach(tech => {
+        const span = document.createElement('span');
+        span.className = 'project-tag';
+        span.innerText = tech;
+        modalStack.appendChild(span);
+      });
+
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden'; // Lock background scroll
+    }
+
+    function closeProjectModal() {
+      modal.classList.remove('active');
+      document.body.style.overflow = ''; // Unlock scroll
+    }
+
+    function closeProjectModalOnOverlay(event) {
+      if (event.target === modal) {
+        closeProjectModal();
+      }
+    }
+
+    // Escape key closes modal
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+      }
+    });
+
+    // 6. Scroll Reveal Observer
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target); // Trigger animation once
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: "0px 0px -50px 0px"
+    });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // 7. Mobile Menu Panel Trigger
+    const menuBtn = document.querySelector('.mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Hide on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 768) {
+          navLinks.classList.remove('open');
+        }
+      });
+    });
+
+    // 8. Theme Toggle Event Listener
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    themeToggleBtn.addEventListener('click', () => {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      localStorage.setItem('theme', newTheme);
+    });
+  </script>
+</body>
+</html>
