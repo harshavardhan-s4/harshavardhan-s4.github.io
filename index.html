@@ -1195,10 +1195,11 @@
     }
 
     /* ---------- FOOTER ---------- */
-    footer {
+    footer.container {
       border-top: 1.5px solid var(--ink);
       margin-top: 16px;
-      padding: 24px 0 48px;
+      padding-top: 24px;
+      padding-bottom: max(40px, env(safe-area-inset-bottom));
       font-family: var(--font-mono);
       font-size: 11px;
       letter-spacing: 0.06em;
@@ -1246,26 +1247,26 @@
 
     @media (max-width: 640px) {
       :root { --gutter: 16px; }
-      html { scroll-padding-top: 112px; }
+      html { scroll-padding-top: calc(108px + env(safe-area-inset-top)); }
       a, button, .contact-link { touch-action: manipulation; }
       header { top: max(10px, env(safe-area-inset-top)); }
-      main.container { padding-top: 104px; }
-      .hero { padding-bottom: 32px; }
-      .hero-grid { gap: 18px; margin-bottom: 24px; }
+      main.container { padding-top: calc(102px + env(safe-area-inset-top)); }
+      .hero { padding-bottom: 28px; }
+      .hero-grid { gap: 18px; margin-bottom: 22px; }
       .hero-photo-frame {
-        max-width: 140px;
+        max-width: 132px;
         aspect-ratio: 1 / 1;
         justify-self: start;
       }
       .hero h1 {
-        font-size: clamp(30px, 8.8vw, 40px);
+        font-size: clamp(28px, 8.6vw, 40px);
         line-height: 1.05;
         margin-bottom: 10px;
       }
-      .hero-line { font-size: 16px; margin-bottom: 10px; }
+      .hero-line { font-size: 15.5px; margin-bottom: 10px; }
       .hero-desc { font-size: 14px; margin-bottom: 20px; }
-      section.block { padding: 34px 0; }
-      .section-head { margin-bottom: 20px; padding-bottom: 12px; }
+      section.block { padding: 32px 0; }
+      .section-head { margin-bottom: 18px; padding-bottom: 10px; }
       .nav {
         height: auto;
         padding: 10px 14px;
@@ -1289,9 +1290,9 @@
         font-size: 11px;
       }
       .hero-top-meta {
-        margin-bottom: 18px;
+        margin-bottom: 16px;
         padding-bottom: 10px;
-        font-size: 10px;
+        font-size: 9.5px;
       }
       .ticker-wrap { padding: 8px 0; }
       .ticker { font-size: 10px; }
@@ -1316,8 +1317,8 @@
       .skills-grid { grid-template-columns: 1fr; }
       .skill-cell { padding: 16px 14px; }
       .project-trigger {
-        grid-template-columns: 38px 1fr 16px;
-        min-height: 60px;
+        grid-template-columns: 36px 1fr 16px;
+        min-height: 58px;
         padding: 16px 6px;
         gap: 10px;
       }
@@ -1330,10 +1331,11 @@
         gap: 6px 12px;
       }
       .contact-label { width: 88px; }
-      footer {
+      footer.container {
         flex-direction: column;
         align-items: flex-start;
-        padding: 20px 0 max(36px, env(safe-area-inset-bottom));
+        padding-top: 20px;
+        padding-bottom: max(36px, env(safe-area-inset-bottom));
       }
     }
 
@@ -1368,12 +1370,12 @@
     }
 
     @media (max-width: 460px) {
-      .spec-strip { grid-template-columns: 1fr; }
-      .spec-cell {
-        border-right: none;
-        border-bottom: 1px solid var(--line);
-      }
-      .spec-cell:last-child { border-bottom: none; }
+      .spec-strip { grid-template-columns: repeat(2, 1fr); }
+      .spec-cell { padding: 10px 12px; }
+      .spec-cell:nth-child(2) { border-right: none; }
+      .spec-cell:nth-child(1),
+      .spec-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .spec-val { font-size: 11px; }
       .section-tag { display: none; }
       .contact-link {
         flex-wrap: wrap;
