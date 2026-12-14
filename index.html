@@ -338,14 +338,63 @@
       100% { transform: scale(1.9); opacity: 0; }
     }
 
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-toggle {
+      display: none;
+      width: 38px;
+      height: 38px;
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .nav-toggle:hover { border-color: var(--line); }
+
+    .nav-toggle-lines {
+      position: relative;
+      width: 16px;
+      height: 10px;
+      display: block;
+    }
+    .nav-toggle-lines::before,
+    .nav-toggle-lines::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      width: 16px;
+      height: 1.5px;
+      background: var(--ink);
+      transition: transform 0.3s var(--ease-expo), top 0.3s var(--ease-expo);
+    }
+    .nav-toggle-lines::before { top: 1px; }
+    .nav-toggle-lines::after { top: 7px; }
+
+    header.nav-open .nav-toggle-lines::before {
+      top: 4px;
+      transform: rotate(45deg);
+    }
+    header.nav-open .nav-toggle-lines::after {
+      top: 4px;
+      transform: rotate(-45deg);
+    }
+
+    .nav-drawer {
+      display: block;
+    }
+
     .nav-links {
       display: flex;
       align-items: center;
       gap: 18px;
-      overflow-x: auto;
-      scrollbar-width: none;
     }
-    .nav-links::-webkit-scrollbar { display: none; }
 
     .nav-links a {
       font-family: var(--font-mono);
@@ -1247,10 +1296,10 @@
 
     @media (max-width: 640px) {
       :root { --gutter: 16px; }
-      html { scroll-padding-top: calc(108px + env(safe-area-inset-top)); }
+      html { scroll-padding-top: calc(74px + env(safe-area-inset-top)); }
       a, button, .contact-link { touch-action: manipulation; }
       header { top: max(10px, env(safe-area-inset-top)); }
-      main.container { padding-top: calc(102px + env(safe-area-inset-top)); }
+      main.container { padding-top: calc(78px + env(safe-area-inset-top)); }
       .hero { padding-bottom: 28px; }
       .hero-grid { gap: 18px; margin-bottom: 22px; }
       .hero-photo-frame {
@@ -1269,26 +1318,41 @@
       .section-head { margin-bottom: 18px; padding-bottom: 10px; }
       .nav {
         height: auto;
-        padding: 10px 14px;
+        padding: 0 12px 0 14px;
         flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
+        align-items: stretch;
+        gap: 0;
+      }
+      .nav-bar {
+        width: 100%;
+        height: 48px;
+      }
+      .nav-toggle { display: inline-flex; }
+      .nav-drawer {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.36s var(--ease-expo);
+      }
+      header.nav-open .nav-drawer {
+        grid-template-rows: 1fr;
       }
       .nav-links {
-        width: 100%;
-        gap: 16px;
-        padding-bottom: 2px;
-        scroll-snap-type: x proximity;
-        -webkit-overflow-scrolling: touch;
-        -webkit-mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-        mask-image: linear-gradient(to right, #000 88%, transparent 100%);
-        padding-right: 20px;
+        overflow: hidden;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
       }
       .nav-links a {
-        scroll-snap-align: start;
-        padding: 6px 0;
-        font-size: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 44px;
+        padding: 10px 2px;
+        font-size: 12px;
+        border-top: 1px solid var(--line-soft);
       }
+      .nav-links a::after { display: none; }
+      .nav-links a:last-child { margin-bottom: 4px; }
       .hero-top-meta {
         margin-bottom: 16px;
         padding-bottom: 10px;
@@ -1464,21 +1528,28 @@
   </div>
 
   <!-- HEADER -->
-  <header>
+  <header id="site-header">
     <div class="container nav">
-      <a href="#top" class="brand">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span>S Harshavardhan</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#certifications">Certs</a>
-        <a href="#contact">Contact</a>
-        <a href="https://drive.google.com/file/d/1LB0MtgvcxH_hFR2zM42oUTsz2SC7SQO_/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
-      </nav>
+      <div class="nav-bar">
+        <a href="#top" class="brand">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>S Harshavardhan</span>
+        </a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Toggle navigation">
+          <span class="nav-toggle-lines" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="nav-drawer" id="nav-drawer">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+          <a href="#certifications">Certs</a>
+          <a href="#contact">Contact</a>
+          <a href="https://drive.google.com/file/d/1LB0MtgvcxH_hFR2zM42oUTsz2SC7SQO_/view?usp=sharing" target="_blank" rel="noopener">Resume ↗</a>
+        </nav>
+      </div>
     </div>
   </header>
 
@@ -1983,6 +2054,27 @@
         e.preventDefault();
         copyEmail();
       }
+    });
+
+    // 7. Collapsible Mobile Nav
+    const navToggle = document.getElementById('nav-toggle');
+    function setNavOpen(open) {
+      siteHeader.classList.toggle('nav-open', open);
+      navToggle.setAttribute('aria-expanded', String(open));
+    }
+    navToggle.addEventListener('click', () => {
+      setNavOpen(!siteHeader.classList.contains('nav-open'));
+    });
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => setNavOpen(false));
+    });
+    document.addEventListener('click', e => {
+      if (siteHeader.classList.contains('nav-open') && !siteHeader.contains(e.target)) {
+        setNavOpen(false);
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') setNavOpen(false);
     });
   </script>
 </body>
